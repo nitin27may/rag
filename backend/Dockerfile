@@ -1,5 +1,5 @@
 # Production build (multi-stage) with uv
-FROM python:3.11-slim AS builder
+FROM python:3.13-slim AS builder
 
 WORKDIR /app
 
@@ -22,7 +22,7 @@ ENV UV_SYSTEM_PYTHON=1
 RUN uv pip install --no-cache -r requirements.txt
 
 # Production stage
-FROM python:3.11-slim AS production
+FROM python:3.13-slim AS production
 
 WORKDIR /app
 
@@ -55,7 +55,7 @@ CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "
 
 
 # Development build with uv
-FROM python:3.11-slim AS development
+FROM python:3.13-slim AS development
 
 WORKDIR /app
 
